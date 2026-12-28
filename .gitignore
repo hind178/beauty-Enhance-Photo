@@ -2,3 +2,5 @@ node_modules/
 videos/*/stills/
 videos/*/fonts/*.woff2
 videos/forex-news/voices/
+videos/forex-news/out/
+videos/forex-news/stills/
