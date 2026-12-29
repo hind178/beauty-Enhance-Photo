@@ -18,7 +18,8 @@ for L in d['lines']:
 def ts(s):
     ms = round(s * 1000); return f'{ms//3600000:02}:{ms//60000%60:02}:{ms//1000%60:02},{ms%1000:03}'
 def join(c): return ''.join(w['text'] + ('' if i == len(c) - 1 or c[i + 1]['text'].startswith('ـ') else ' ') for i, w in enumerate(c))
-srt = '\n'.join(f"{i+1}\n{ts(c[0]['start'])} --> {ts(c[-1]['end'] + 0.25)}\n{join(c)}\n" for i, c in enumerate(chunks))
+ends = [min(c[-1]['end'] + 0.25, chunks[i + 1][0]['start'] - 0.04) if i + 1 < len(chunks) else c[-1]['end'] + 0.25 for i, c in enumerate(chunks)]
+srt = '\n'.join(f"{i+1}\n{ts(c[0]['start'])} --> {ts(ends[i])}\n{join(c)}\n" for i, c in enumerate(chunks))
 assert '[' not in srt, 'audio tag leaked into captions'
 open(f'{out}/EP{num}_badini.srt', 'w', encoding='utf-8').write(srt)
 shutil.copy(f'out/{ep}_final.mp4', f'{out}/EP{num}.mp4')
