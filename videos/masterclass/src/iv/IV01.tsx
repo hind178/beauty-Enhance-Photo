@@ -79,15 +79,15 @@ const Intro: React.FC<{t: number}> = ({t}) => (
 );
 
 const Today: React.FC<{t: number}> = ({t}) => {
-  const k = pop(t, 4.1), ms = pop(t, T(0, 'Market') - 0.1);
+  const k = pop(t, -0.3), ms = pop(t, T(0, 'Market') - 0.1);
   return (
     <>
-      <Head t={t} at={4.0} l1="ئەڤرۆ" l2="ب شێوازەکێ زۆر ئاسان" />
+      <Head t={t} at={-0.4} l1="ئەڤرۆ" l2="ب شێوازەکێ زۆر ئاسان" />
       <Card x={140} y={560} w={800} h={700} k={k}>
         <svg width={800} height={460} viewBox="0 0 800 460">
-          {[0, 1, 2, 3].map((i) => <rect key={i} x={170 + i * 120} y={360 - i * 80} width={110} height={80 + i * 80} rx={14} fill={i % 2 ? IV.navy : IV.teal} opacity={ramp(t, 4.4 + i * 0.25, 4.8 + i * 0.25)} />)}
-          <path d="M 150 330 L 290 250 L 410 280 L 650 90" fill="none" stroke={IV.amber} strokeWidth={14} strokeLinecap="round" strokeLinejoin="round" strokeDasharray={`${720 * ramp(t, 5.2, 6.6)} 900`} />
-          <circle cx={650} cy={90} r={20} fill={IV.amber} opacity={ramp(t, 6.4, 6.7)} />
+          {[0, 1, 2, 3].map((i) => <rect key={i} x={170 + i * 120} y={360 - i * 80} width={110} height={80 + i * 80} rx={14} fill={i % 2 ? IV.navy : IV.teal} opacity={ramp(t, -0.5 + i * 0.12, -0.2 + i * 0.12)} />)}
+          <path d="M 150 330 L 290 250 L 410 280 L 650 90" fill="none" stroke={IV.amber} strokeWidth={14} strokeLinecap="round" strokeLinejoin="round" strokeDasharray={`${720 * ramp(t, 0.15, 1.5)} 900`} />
+          <circle cx={650} cy={90} r={20} fill={IV.amber} opacity={ramp(t, 1.35, 1.65)} />
         </svg>
         <div style={{position: 'absolute', left: 0, right: 0, top: 500, textAlign: 'center', transform: `scale(${ms})`}}><Pill text="Market Structure" color={IV.navy} size={56} /></div>
       </Card>
@@ -98,7 +98,7 @@ const Today: React.FC<{t: number}> = ({t}) => {
 const Stairs: React.FC<{t: number}> = ({t}) => {
   const pts = stairPts();
   const s1 = L(1).start, s2 = L(2).start;
-  const draw = ramp(t, 10.4, 11.4);
+  const draw = ramp(t, L(1).start - 0.2, L(1).start + 0.8);
   const prog = clamp01((t - s1 + 0.2) / (L(2).end - s1 + 0.6)) * (N - 0.01);
   const i = Math.floor(prog), f = prog - i;
   const hop = Math.sin(f * Math.PI) * 50;
@@ -106,7 +106,7 @@ const Stairs: React.FC<{t: number}> = ({t}) => {
   const path = `M ${SX} ${SY} ` + pts.map(([x, y]) => `L ${x} ${y}`).join(' ') + ` L ${SX + N * SW} ${SY} Z`;
   return (
     <>
-      <Head t={t} at={10.45} l1="خەیال بکە" l2="تو ب پلەکان بەرەڤ ژۆر دچی" />
+      <Head t={t} at={L(1).start - 0.1} l1="خەیال بکە" l2="تو ب پلەکان بەرەڤ ژۆر دچی" />
       <svg width={1080} height={1920} style={{position: 'absolute', inset: 0}}>
         <path d={path} fill={IV.tealSoft} opacity={draw} />
         <polyline points={`${SX},${SY} ` + pts.map((p) => p.join(',')).join(' ')} fill="none" stroke={IV.teal} strokeWidth={10} strokeLinejoin="round" strokeDasharray={`${2000 * draw} 2000`} />
@@ -136,8 +136,8 @@ const Morph: React.FC<{t: number}> = ({t}) => {
   const pts = sp.map(([x, y], i) => [lerp(x, zigUp[i][0], k), lerp(y, zigUp[i][1], k)]);
   return (
     <>
-      <Head t={t} at={20.15} l1="نرخ ژی" l2="ب هەمان شێوازی دجووڵیت" />
-      <Card x={90} y={540} w={900} h={790} k={ramp(t, 20.1, 20.5)} border="#E5EDF3"><Sim /></Card>
+      <Head t={t} at={L(3).start - 0.1} l1="نرخ ژی" l2="ب هەمان شێوازی دجووڵیت" />
+      <Card x={90} y={540} w={900} h={790} k={ramp(t, L(3).start - 0.25, L(3).start + 0.15)} border="#E5EDF3"><Sim /></Card>
       <svg width={1080} height={1920} style={{position: 'absolute', inset: 0}}>
         <polyline points={pts.map((p) => p.join(',')).join(' ')} fill="none" stroke={k < 0.5 ? IV.teal : IV.navy} strokeWidth={10} strokeLinejoin="round" strokeLinecap="round" />
         {pts.slice(0, 8).map(([x, y], i) => <circle key={i} cx={x} cy={y} r={12 * k} fill={i % 2 ? IV.teal : IV.coral} />)}
@@ -193,7 +193,7 @@ const Side: React.FC<{t: number}> = ({t}) => {
   const s = L(6).start;
   const lv = ramp(t, T(6, 'دوو') - 0.2, T(6, 'دوو') + 0.4);
   const top = 760, bot = 1160;
-  const prog = clamp01((t - s) / 6);
+  const prog = clamp01((t - s) / 4.8);
   const N2 = 7, pts: [number, number][] = [];
   for (let i = 0; i <= N2; i++) pts.push([150 + i * 110, i % 2 ? top + 18 : bot - 18]);
   const total = N2 * Math.hypot(110, bot - top - 36);
@@ -260,21 +260,21 @@ export const IV01: React.FC = () => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
   const t = f / fps;
-  const outroAt = L(8).end + 0.6;
+  const outroAt = L(8).end + 0.35;
+  const b = (i: number) => L(i).start - 0.2;
   const scenes: [number, number, React.ReactNode][] = [
-    [0, 3.95, <Intro t={t} />],
-    [3.9, 10.4, <Today t={t} />],
-    [10.4, 20.1, <Stairs t={t} />],
-    [20.1, 25.6, <Morph t={t} />],
-    [25.6, 32.2, <Trend t={t} up />],
-    [32.2, 37.6, <Trend t={t} up={false} />],
-    [37.6, 45.8, <Side t={t} />],
-    [45.8, 52.45, <Three t={t} />],
-    [52.45, outroAt, <Summary t={t} />],
+    [0, b(1), <Today t={t} />],
+    [b(1), b(3), <Stairs t={t} />],
+    [b(3), b(4), <Morph t={t} />],
+    [b(4), b(5), <Trend t={t} up />],
+    [b(5), b(6), <Trend t={t} up={false} />],
+    [b(6), b(7), <Side t={t} />],
+    [b(7), b(8), <Three t={t} />],
+    [b(8), outroAt, <Summary t={t} />],
     [outroAt, E.duration + 1, <Outro t={t} t0={outroAt} />],
   ];
   const cues: Cue[] = [
-    [0.2, 'sfx_pop.wav', 0.5], [1.2, 'sfx_whoosh.wav', 0.3],
+    [0.02, 'sfx_pop.wav', 0.55],
     ...scenes.slice(1).map(([a]) => [a - 0.2, 'sfx_whoosh.wav', 0.25] as Cue),
     ...[0, 1, 2, 3, 4].map((j) => [L(2).start + j * 0.35, 'sfx_tick.wav', 0.5] as Cue),
     [T(4, 'Uptrend'), 'sfx_chime.wav', 0.35], [T(5, 'Downtrend'), 'sfx_pop_lo.wav', 0.5], [T(6, 'Sideways'), 'sfx_chime.wav', 0.3],
@@ -289,7 +289,7 @@ export const IV01: React.FC = () => {
         if (o <= 0) return null;
         return <AbsoluteFill key={i} style={{opacity: o}}>{node}</AbsoluteFill>;
       })}
-      <div style={{position: 'absolute', left: 54, top: 70, opacity: win(t, 4.0, outroAt)}}><Logo w={260} /></div>
+      <div style={{position: 'absolute', left: 54, top: 70, opacity: win(t, -1, outroAt)}}><Logo w={260} /></div>
       <Captions ep={E} t={t} top={1450} font={SANS} size={44} base={IV.ink} active={IV.teal} box="rgba(255,255,255,.92)" />
       <Audio src={staticFile('iv01_vo.wav')} />
       <Audio src={staticFile('bed_iv.wav')} volume={0.22} />

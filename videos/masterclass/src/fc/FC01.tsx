@@ -35,11 +35,11 @@ const Q: React.FC<{t: number}> = ({t}) => {
   const pulse = 1 + 0.06 * Math.sin(t * 6);
   return (
     <>
-      <Headline t={t} at={4.0} l1="بازار" l2="بەرەڤ ژۆر یان بەرەڤ خوار؟" />
-      <Panel t={t} t0={3.8}>
+      <Headline t={t} at={-0.45} l1="بازار" l2="بەرەڤ ژۆر یان بەرەڤ خوار؟" />
+      <Panel t={t} t0={-0.7}>
         <SimTag />
         <div style={{position: 'absolute', left: 50, top: 120, opacity: 0.55}}>
-          <Candles cs={cs} reveal={(t - 4) * 8} w={800} h={460} lo={lo} hi={hi} up={FC.mute} down={FC.mute2} t={t} font={INTER} />
+          <Candles cs={cs} reveal={(t + 2.4) * 9} w={800} h={460} lo={lo} hi={hi} up={FC.mute} down={FC.mute2} t={t} font={INTER} />
         </div>
         <div style={{position: 'absolute', left: 80, top: 150, fontFamily: INTER, fontSize: 220, color: FC.green, opacity: a, transform: `translateY(${(1 - a) * 60}px)`, textShadow: `0 0 50px ${FC.green}`}}>▲</div>
         <div style={{position: 'absolute', right: 80, top: 300, fontFamily: INTER, fontSize: 220, color: FC.red, opacity: b, transform: `translateY(${(b - 1) * 60}px)`, textShadow: `0 0 50px ${FC.red}`}}>▼</div>
@@ -59,8 +59,8 @@ const OneCandle: React.FC<{t: number}> = ({t}) => {
   );
   return (
     <>
-      <Headline t={t} at={9.7} l1="تەنێ" l2="شەمەکا کەسک یان سۆر" />
-      <Panel t={t} t0={9.6}>
+      <Headline t={t} at={L(1).start - 0.1} l1="تەنێ" l2="شەمەکا کەسک یان سۆر" />
+      <Panel t={t} t0={L(1).start - 0.25}>
         <SimTag />
         {candle(FC.green, g, 170, true)}
         {candle(FC.red, r, 530, false)}
@@ -79,11 +79,11 @@ const HighsLows: React.FC<{t: number}> = ({t}) => {
   const labels: Label[] = z.pivIdx.slice(1).map((idx, i) => ({idx, text: i % 2 === 0 ? 'H' : 'L', color: i % 2 === 0 ? FC.gold : FC.cyan, pos: i % 2 === 0 ? 'top' : 'bottom', at: (i % 2 === 0 ? T(2, 'بلند') : T(2, 'نزم')) + Math.floor(i / 2) * 0.18}));
   return (
     <>
-      <Headline t={t} at={16.2} l1="سەرەدانا" l2="نرخێن بلند و نزم" />
-      <Panel t={t} t0={16.1}>
+      <Headline t={t} at={L(2).start - 0.1} l1="سەرەدانا" l2="نرخێن بلند و نزم" />
+      <Panel t={t} t0={L(2).start - 0.25}>
         <SimTag />
         <div style={{position: 'absolute', left: 50, top: 110}}>
-          <Candles cs={z.candles} reveal={(t - 16.2) * 14} w={800} h={520} lo={z.lo} hi={z.hi} up={FC.green} down={FC.red} t={t} font={INTER} labels={labels} glow />
+          <Candles cs={z.candles} reveal={(t - L(2).start) * 14} w={800} h={520} lo={z.lo} hi={z.hi} up={FC.green} down={FC.red} t={t} font={INTER} labels={labels} glow />
         </div>
         <div style={{position: 'absolute', left: 60, bottom: 40, display: 'flex', gap: 20}}>
           <span style={{opacity: hk}}><Badge text="HIGHS" color={FC.gold} small /></span>
@@ -218,21 +218,21 @@ export const FC01: React.FC = () => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
   const t = f / fps;
-  const outroAt = L(7).end + 0.5;
+  const outroAt = L(7).end + 0.35;
+  const b = (i: number) => L(i).start - 0.2;
   const scenes: [number, number, React.ReactNode][] = [
-    [0, 3.9, <Intro t={t} />],
-    [3.8, 9.6, <Q t={t} />],
-    [9.6, 16.1, <OneCandle t={t} />],
-    [16.1, 21.45, <HighsLows t={t} />],
-    [21.45, 31.5, <Trend t={t} kind="up" />],
-    [31.5, 38.1, <Trend t={t} kind="down" />],
-    [38.1, 46.55, <Sideways t={t} />],
-    [46.55, 52.25, <Three t={t} />],
-    [52.25, outroAt, <NoForever t={t} />],
+    [0, b(1), <Q t={t} />],
+    [b(1), b(2), <OneCandle t={t} />],
+    [b(2), b(3), <HighsLows t={t} />],
+    [b(3), b(4), <Trend t={t} kind="up" />],
+    [b(4), b(5), <Trend t={t} kind="down" />],
+    [b(5), b(6), <Sideways t={t} />],
+    [b(6), b(7), <Three t={t} />],
+    [b(7), outroAt, <NoForever t={t} />],
     [outroAt, E.duration + 1, <Outro t={t} t0={outroAt} />],
   ];
   const cues: Cue[] = [
-    [0.1, 'sfx_riser.wav', 0.5], [1.2, 'sfx_impact.wav', 0.7],
+    [0.02, 'sfx_impact.wav', 0.6],
     ...scenes.slice(1).map(([a]) => [a - 0.25, 'sfx_whoosh.wav', 0.35] as Cue),
     [T(0, 'ژۆر'), 'sfx_pop.wav', 0.4], [T(0, 'خوار'), 'sfx_pop_lo.wav', 0.4],
     [T(1, 'کەسک'), 'sfx_pop.wav', 0.4], [T(1, 'سۆر'), 'sfx_pop_lo.wav', 0.4], [T(1, 'نکاریت'), 'sfx_impact.wav', 0.35],
@@ -247,7 +247,7 @@ export const FC01: React.FC = () => {
         if (o <= 0) return null;
         return <AbsoluteFill key={i} style={{opacity: o}}>{node}</AbsoluteFill>;
       })}
-      <div style={{position: 'absolute', left: 60, top: 64, opacity: win(t, 4.0, outroAt) * 0.85}}><Logo w={170} /></div>
+      <div style={{position: 'absolute', left: 60, top: 64, opacity: win(t, -1, outroAt) * 0.85}}><Logo w={170} /></div>
       <Captions ep={E} t={t} top={1440} font={SANS} size={46} base="rgba(238,243,255,.88)" active={FC.gold} shadow={`0 2px 18px ${FC.bg}, 0 0 6px ${FC.bg}`} />
       <Audio src={staticFile('fc01_vo.wav')} />
       <Audio src={staticFile('bed_fc.wav')} volume={0.32} />

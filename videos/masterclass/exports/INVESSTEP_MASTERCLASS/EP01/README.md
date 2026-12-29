@@ -2,7 +2,7 @@
 
 | File | |
 |---|---|
-| `EP01.mp4` | Final video, 1080×1920, 30 fps, H.264 + AAC, 61.4 s |
+| `EP01.mp4` | Final video, 1080×1920, 30 fps, H.264 + AAC, 37.4 s |
 | `EP01_voiceover_badini.mp3` | Male Badini narration (ElevenLabs eleven_v4, Audio Tags as performance directions) |
 | `EP01_badini.srt` | Word-timed captions (no Audio Tags) |
 | `EP01_cover.jpg` | Shorts / Reels / TikTok cover |
