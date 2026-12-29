@@ -43,7 +43,7 @@ export const Stage: React.FC<{t: number}> = ({t}) => {
 };
 
 export const Headline: React.FC<{t: number; at: number; l1: string; l2: string; latin?: boolean; col2?: string; k2?: number}> = ({t, at, l1, l2, latin, col2 = FC.gold, k2}) => {
-  const a = ramp(t, at, at + 0.55), b = k2 ?? ramp(t, at + 0.15, at + 0.75);
+  const a = ramp(t, at - 0.3, at + 0.05), b = k2 ?? ramp(t, at - 0.25, at + 0.12);
   const isLat = (s: string) => /^[A-Z0-9·\s↗↘↔]+$/.test(s);
   const st = (s: string, size: number, color: string, k: number): React.CSSProperties => ({
     fontFamily: isLat(s) ? INTER : KUFI, fontSize: isLat(s) ? Math.min(size * 0.92, 1500 / (s.length * 0.62)) : Math.min(size, 1650 / s.length), letterSpacing: isLat(s) ? 3 : 0, color, opacity: k,
@@ -58,10 +58,10 @@ export const Headline: React.FC<{t: number; at: number; l1: string; l2: string; 
 };
 
 /** 2.5D glass panel that swings in and keeps a slow parallax tilt. */
-export const Panel: React.FC<{t: number; t0: number; children: React.ReactNode; tilt?: number}> = ({t, t0, children, tilt = 1}) => {
-  const k = ramp(t, t0, t0 + 0.8);
-  const ry = (1 - k) * 28 * tilt + Math.sin((t - t0) * 0.6) * 5 * tilt, rx = 6 + Math.cos((t - t0) * 0.5) * 2;
-  const z = (1 - k) * -300 + (t - t0) * 6;
+export const Panel: React.FC<{t: number; t0: number; children: React.ReactNode; tilt?: number; enter?: boolean}> = ({t, t0, children, tilt = 1, enter = false}) => {
+  const k = enter ? ramp(t, t0, t0 + 0.6) : 1;
+  const ry = (1 - k) * 28 * tilt + Math.sin(t * 0.5) * 4, rx = 6 + Math.cos(t * 0.4) * 2;
+  const z = (1 - k) * -300 + Math.sin(t * 0.3) * 20;
   return (
     <div style={{position: 'absolute', left: 90, top: 520, width: 900, height: 780, perspective: 1600}}>
       <div style={{position: 'absolute', inset: 0, transform: `translateZ(${z}px) rotateX(${rx}deg) rotateY(${ry}deg)`, opacity: k, borderRadius: 36,

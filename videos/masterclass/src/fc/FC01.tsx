@@ -12,7 +12,7 @@ const E = ep as Ep;
 const L = (i: number) => E.lines[i];
 const T = (i: number, w: string, n = 0) => wt(E, i, w, n);
 
-const win = (t: number, a: number, b: number, x = 0.35) => Math.min(clamp01((t - a) / x), 1 - clamp01((t - b) / x));
+const win = (t: number, a: number, b: number, x = 0.2) => Math.min(clamp01((t - a + x / 2) / x), 1 - clamp01((t - b + x / 2) / x));
 
 /* -------- scenes -------- */
 const Intro: React.FC<{t: number}> = ({t}) => {
@@ -50,7 +50,7 @@ const Q: React.FC<{t: number}> = ({t}) => {
 };
 
 const OneCandle: React.FC<{t: number}> = ({t}) => {
-  const g = ramp(t, T(1, 'کەسک') - 0.1, T(1, 'کەسک') + 0.4), r = ramp(t, T(1, 'سۆر') - 0.1, T(1, 'سۆر') + 0.4), x = ramp(t, T(1, 'نکاریت') - 0.05, T(1, 'نکاریت') + 0.35);
+  const g = ramp(t, L(1).start - 0.3, L(1).start + 0.05), r = ramp(t, T(1, 'سۆر') - 0.1, T(1, 'سۆر') + 0.4), x = ramp(t, T(1, 'نکاریت') - 0.05, T(1, 'نکاریت') + 0.35);
   const candle = (col: string, k: number, left: number, upC: boolean) => (
     <div style={{position: 'absolute', left, top: 110, width: 200, height: 560, opacity: k, transform: `translateY(${(1 - k) * 80}px) scale(${0.8 + 0.2 * k})`}}>
       <div style={{position: 'absolute', left: 95, top: 0, width: 10, height: 560, background: col, borderRadius: 5}} />
@@ -83,7 +83,7 @@ const HighsLows: React.FC<{t: number}> = ({t}) => {
       <Panel t={t} t0={L(2).start - 0.25}>
         <SimTag />
         <div style={{position: 'absolute', left: 50, top: 110}}>
-          <Candles cs={z.candles} reveal={(t - L(2).start) * 14} w={800} h={520} lo={z.lo} hi={z.hi} up={FC.green} down={FC.red} t={t} font={INTER} labels={labels} glow />
+          <Candles cs={z.candles} reveal={(t - L(2).start + 1.6) * 14} w={800} h={520} lo={z.lo} hi={z.hi} up={FC.green} down={FC.red} t={t} font={INTER} labels={labels} glow />
         </div>
         <div style={{position: 'absolute', left: 60, bottom: 40, display: 'flex', gap: 20}}>
           <span style={{opacity: hk}}><Badge text="HIGHS" color={FC.gold} small /></span>
@@ -102,7 +102,7 @@ const Trend: React.FC<{t: number; kind: 'up' | 'down'}> = ({t, kind}) => {
     const q = zigzag(p, 4, up ? 21 : 33, 1.6); return {...q, ...bounds(q.candles, 8)};
   }, [up]);
   const s = L(li).start, e = L(li).end;
-  const reveal = clamp01((t - s + 0.2) / (e - s - 0.8)) * z.candles.length;
+  const reveal = (0.3 + 0.7 * clamp01((t - s + 0.2) / (e - s - 0.8))) * z.candles.length;
   const tHi = up ? T(3, 'بلندتر', 0) : T(4, 'لووتکە'), tLo = up ? T(3, 'بلندتر', 1) : T(4, 'نزمگەه');
   const labels: Label[] = z.pivIdx.slice(2).map((idx, i) => {
     const peak = up ? i % 2 === 1 : i % 2 === 0;
@@ -148,7 +148,7 @@ const Sideways: React.FC<{t: number}> = ({t}) => {
       <Panel t={t} t0={s - 0.2}>
         <SimTag />
         <div style={{position: 'absolute', left: 50, top: 120}}>
-          <Candles cs={z.candles} reveal={(t - s) * 7} w={800} h={500} lo={z.lo} hi={z.hi} up={FC.green} down={FC.red} t={t} font={INTER} glow
+          <Candles cs={z.candles} reveal={(t - s + 1.4) * 7} w={800} h={500} lo={z.lo} hi={z.hi} up={FC.green} down={FC.red} t={t} font={INTER} glow
             levels={[{v: 62.6, color: FC.gold, k: lv}, {v: 39.6, color: FC.gold, k: lv}]} />
         </div>
         <div style={{position: 'absolute', left: 0, right: 0, bottom: 34, textAlign: 'center', opacity: bk, transform: `scale(${0.7 + 0.3 * bk})`}}><Badge text="RANGE ↔" color={FC.gold} /></div>
@@ -186,12 +186,12 @@ const Three: React.FC<{t: number}> = ({t}) => {
 const NoForever: React.FC<{t: number}> = ({t}) => {
   const z = useMemo(() => { const q = zigzag([24, 44, 35, 58, 48, 70, 28], [4, 4, 4, 4, 4, 5], 44, 1.6); return {...q, ...bounds(q.candles, 8)}; }, []);
   const s = L(7).start;
-  const rev = clamp01((t - s + 0.6) / 2.6) * z.candles.length;
+  const rev = (0.35 + 0.65 * clamp01((t - s + 0.2) / 2.4)) * z.candles.length;
   const nk = ramp(t, T(7, 'نابیت') - 0.1, T(7, 'نابیت') + 0.4);
   return (
     <>
       <Headline t={t} at={s - 0.1} l1="هیچ ئاڕاستەیەک" l2="هەمیشە بەردەوام نابیت" col2={FC.pink} />
-      <Panel t={t} t0={s - 0.3}>
+      <Panel t={t} t0={s - 0.3} enter>
         <SimTag />
         <div style={{position: 'absolute', left: 50, top: 120}}>
           <Candles cs={z.candles} reveal={rev} w={800} h={500} lo={z.lo} hi={z.hi} up={FC.green} down={FC.red} t={t} font={INTER} glow />
@@ -243,7 +243,7 @@ export const FC01: React.FC = () => {
     <AbsoluteFill style={{background: FC.bg}}>
       <Stage t={t} />
       {scenes.map(([a, b, node], i) => {
-        const o = i === 0 ? 1 - clamp01((t - b) / 0.35) : win(t, a, b);
+        const o = i === 0 ? 1 - clamp01((t - b + 0.1) / 0.2) : win(t, a, b);
         if (o <= 0) return null;
         return <AbsoluteFill key={i} style={{opacity: o}}>{node}</AbsoluteFill>;
       })}

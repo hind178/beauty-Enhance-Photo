@@ -10,7 +10,7 @@ const KUFI = 'Kufi, sans-serif', SANS = 'NSans, sans-serif', INTER = 'InterX, sa
 const E = ep as Ep;
 const L = (i: number) => E.lines[i];
 const T = (i: number, w: string, n = 0) => wt(E, i, w, n);
-const win = (t: number, a: number, b: number, x = 0.3) => Math.min(clamp01((t - a) / x), 1 - clamp01((t - b) / x));
+const win = (t: number, a: number, b: number, x = 0.2) => Math.min(clamp01((t - a + x / 2) / x), 1 - clamp01((t - b + x / 2) / x));
 const pop = (t: number, at: number) => { const k = clamp01((t - at) / 0.45); if (k <= 0) return 0; const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(k - 1, 3) + c1 * Math.pow(k - 1, 2); };
 
 /* ---------- kit ---------- */
@@ -24,7 +24,7 @@ const Bg: React.FC<{t: number}> = ({t}) => (
 );
 const Head: React.FC<{t: number; at: number; l1?: string; l2: string; c2?: string}> = ({t, at, l1, l2, c2 = IV.teal}) => {
   const lat = (s: string) => /^[A-Za-z0-9\s·]+$/.test(s);
-  const a = ramp(t, at, at + 0.45), b = ramp(t, at + 0.12, at + 0.6);
+  const a = ramp(t, at - 0.3, at + 0.05), b = ramp(t, at - 0.25, at + 0.12);
   const st = (s: string, size: number, color: string, k: number): React.CSSProperties => ({fontFamily: lat(s) ? INTER : KUFI, fontSize: lat(s) ? Math.min(size * 0.92, 1500 / (s.length * 0.62)) : Math.min(size, 1650 / s.length), color, opacity: k, transform: `translateY(${(1 - k) * 24}px)`, lineHeight: 1.45, whiteSpace: 'nowrap'});
   return (
     <div dir="rtl" style={{position: 'absolute', top: 190, left: 30, width: 1020, textAlign: 'center'}}>
@@ -150,7 +150,7 @@ const Trend: React.FC<{t: number; up: boolean}> = ({t, up}) => {
   const li = up ? 4 : 5;
   const s = L(li).start;
   const zig = (up ? zigUp : zigDown).slice(0, 8);
-  const draw = up ? 1 : ramp(t, s - 0.2, s + 1.6);
+  const draw = up ? 1 : 0.25 + 0.75 * ramp(t, s - 0.2, s + 1.4);
   const segLen = zig.slice(1).reduce((a, p, i) => a + Math.hypot(p[0] - zig[i][0], p[1] - zig[i][1]), 0);
   const word = up ? 'Uptrend' : 'Downtrend';
   const bk = pop(t, T(li, word) - 0.1);
@@ -159,7 +159,7 @@ const Trend: React.FC<{t: number; up: boolean}> = ({t, up}) => {
   return (
     <>
       <Head t={t} at={s - 0.05} l1={up ? 'HH · HL' : 'LH · LL'} l2={word} c2={col} />
-      <Card x={90} y={540} w={900} h={790} k={up ? 1 : ramp(t, s - 0.3, s + 0.1)} border="#E5EDF3"><Sim /></Card>
+      <Card x={90} y={540} w={900} h={790} k={1} border="#E5EDF3"><Sim /></Card>
       {!up && (
         <svg width={1080} height={1920} style={{position: 'absolute', inset: 0, opacity: 0.35 * ramp(t, s - 0.3, s + 0.3)}}>
           <polyline points={stairPts(true).map((p) => p.join(',')).join(' ')} fill="none" stroke={IV.coral} strokeWidth={8} />
@@ -191,9 +191,9 @@ const Trend: React.FC<{t: number; up: boolean}> = ({t, up}) => {
 
 const Side: React.FC<{t: number}> = ({t}) => {
   const s = L(6).start;
-  const lv = ramp(t, T(6, 'دوو') - 0.2, T(6, 'دوو') + 0.4);
+  const lv = ramp(t, s - 0.3, s + 0.3);
   const top = 760, bot = 1160;
-  const prog = clamp01((t - s) / 4.8);
+  const prog = 0.15 + 0.85 * clamp01((t - s) / 4.8);
   const N2 = 7, pts: [number, number][] = [];
   for (let i = 0; i <= N2; i++) pts.push([150 + i * 110, i % 2 ? top + 18 : bot - 18]);
   const total = N2 * Math.hypot(110, bot - top - 36);
@@ -203,7 +203,7 @@ const Side: React.FC<{t: number}> = ({t}) => {
   return (
     <>
       <Head t={t} at={s - 0.05} l1="د ناڤبەرا دوو ئاستاندا" l2="Sideways Market" c2={IV.amber} />
-      <Card x={90} y={540} w={900} h={790} k={ramp(t, s - 0.3, s + 0.1)} border="#E5EDF3"><Sim /></Card>
+      <Card x={90} y={540} w={900} h={790} k={1} border="#E5EDF3"><Sim /></Card>
       <div style={{position: 'absolute', left: 130, top: top - 18, width: 820 * lv, height: 18, borderRadius: 9, background: IV.navy}} />
       <div style={{position: 'absolute', left: 130, top: bot, width: 820 * lv, height: 18, borderRadius: 9, background: IV.teal}} />
       <svg width={1080} height={1920} style={{position: 'absolute', inset: 0}}>
@@ -285,7 +285,7 @@ export const IV01: React.FC = () => {
     <AbsoluteFill>
       <Bg t={t} />
       {scenes.map(([a, b, node], i) => {
-        const o = i === 0 ? 1 - clamp01((t - b) / 0.3) : win(t, a, b);
+        const o = i === 0 ? 1 - clamp01((t - b + 0.1) / 0.2) : win(t, a, b);
         if (o <= 0) return null;
         return <AbsoluteFill key={i} style={{opacity: o}}>{node}</AbsoluteFill>;
       })}
