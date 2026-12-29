@@ -1,0 +1,48 @@
+"""Assemble an episode's deliverables into the export folder.
+Usage: python3 data/export.py fc01|iv01"""
+import json, os, re, shutil, subprocess, sys
+ep = sys.argv[1]
+brand, num = ('FOREX_CITY_MASTERCLASS', ep[2:]) if ep.startswith('fc') else ('INVESSTEP_MASTERCLASS', ep[2:])
+d = json.load(open(f'data/{ep}.json', encoding='utf-8'))
+out = f'exports/{brand}/EP{num}'; os.makedirs(out, exist_ok=True)
+# caption chunks: same rules as src/shared/ep.ts chunks()
+chunks = []
+for L in d['lines']:
+    cur = []
+    for w in [w for w in d['words'] if w['line'] == L['line']]:
+        cur.append(w)
+        if (re.search(r'[،.!؟?]$', w['text']) and len(cur) >= 3) or len(cur) >= 7: chunks.append(cur); cur = []
+    if cur:
+        if len(cur) <= 2 and chunks and chunks[-1][0]['line'] == L['line']: chunks[-1] += cur
+        else: chunks.append(cur)
+def ts(s):
+    ms = round(s * 1000); return f'{ms//3600000:02}:{ms//60000%60:02}:{ms//1000%60:02},{ms%1000:03}'
+def join(c): return ''.join(w['text'] + ('' if i == len(c) - 1 or c[i + 1]['text'].startswith('ـ') else ' ') for i, w in enumerate(c))
+srt = '\n'.join(f"{i+1}\n{ts(c[0]['start'])} --> {ts(c[-1]['end'] + 0.25)}\n{join(c)}\n" for i, c in enumerate(chunks))
+assert '[' not in srt, 'audio tag leaked into captions'
+open(f'{out}/EP{num}_badini.srt', 'w', encoding='utf-8').write(srt)
+shutil.copy(f'out/{ep}_final.mp4', f'{out}/EP{num}.mp4')
+subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', f'public/{ep}_vo.wav', '-c:a', 'libmp3lame', '-b:a', '192k', f'{out}/EP{num}_voiceover_badini.mp3'], check=True)
+subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', f'out/{ep}_cover.png', '-q:v', '2', f'{out}/EP{num}_cover.jpg'], check=True)
+shutil.copy(f'data/captions/{ep}.txt', f'{out}/EP{num}_social_caption_badini.txt')
+comp = ep.upper()
+open(f'{out}/README.md', 'w', encoding='utf-8').write(f"""# {brand.replace('_', ' ').title()} — EP{num}
+
+| File | |
+|---|---|
+| `EP{num}.mp4` | Final video, 1080×1920, 30 fps, H.264 + AAC, {d['duration']:.1f} s |
+| `EP{num}_voiceover_badini.mp3` | Male Badini narration (ElevenLabs eleven_v4, Audio Tags as performance directions) |
+| `EP{num}_badini.srt` | Word-timed captions (no Audio Tags) |
+| `EP{num}_cover.jpg` | Shorts / Reels / TikTok cover |
+| `EP{num}_social_caption_badini.txt` | Social caption |
+
+## Editable source
+Remotion project: `videos/masterclass/` — composition `{comp}`, cover still `{comp}Cover`.
+
+    cd videos/masterclass && npm install
+    npx remotion studio src/index.ts      # edit / preview
+    npx remotion render src/index.ts {comp} out/{ep}.mp4
+
+Scenes: `src/{'fc' if ep.startswith('fc') else 'iv'}/{comp}.tsx` · narration timing: `data/{ep}.json` · music & SFX synth: `data/synth.py`.
+""")
+print('exported', out, len(chunks), 'caption cues')
