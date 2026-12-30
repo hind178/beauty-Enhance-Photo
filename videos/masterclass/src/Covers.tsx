@@ -16,7 +16,7 @@ export const FCCover: React.FC<{ep: string; title: string; kurdish: string}> = (
           <div style={{position: 'absolute', left: 40, top: 60}}><Candles cs={z.candles} reveal={99} w={800} h={520} lo={z.lo} hi={z.hi} up={FC.green} down={FC.red} t={9} font={INTER} glow /></div>
         </div>
       </div>
-      <div style={{position: 'absolute', top: 1290, width: 1080, textAlign: 'center', fontFamily: INTER, fontSize: 96, color: FC.white, letterSpacing: 2, lineHeight: 1.1}}>{title}</div>
+      <div style={{position: 'absolute', top: 1290, width: 1080, textAlign: 'center', fontFamily: INTER, fontSize: title.length > 17 ? 76 : 96, color: FC.white, letterSpacing: 2, lineHeight: 1.1, whiteSpace: 'nowrap'}}>{title}</div>
       <div dir="rtl" style={{position: 'absolute', top: 1430, width: 1080, textAlign: 'center', fontFamily: KUFI, fontSize: 54, color: FC.gold}}>{kurdish}</div>
       <div style={{position: 'absolute', top: 1600, width: 1080, textAlign: 'center'}}>
         <span style={{fontFamily: INTER, fontSize: 40, letterSpacing: 8, color: '#061026', background: FC.gold, borderRadius: 16, padding: '10px 30px'}}>MASTERCLASS · {ep}</span>
@@ -35,7 +35,7 @@ export const IVCover: React.FC<{ep: string; title: string; kurdish: string}> = (
         <polyline points="90,470 215,350 280,400 465,220 530,270 715,70" fill="none" stroke={IV.amber} strokeWidth={16} strokeLinejoin="round" strokeLinecap="round" />
       </svg>
     </div>
-    <div style={{position: 'absolute', top: 1290, width: 1080, textAlign: 'center', fontFamily: INTER, fontSize: 96, color: IV.navy, lineHeight: 1.1}}>{title}</div>
+    <div style={{position: 'absolute', top: 1290, width: 1080, textAlign: 'center', fontFamily: INTER, fontSize: title.length > 17 ? 76 : 96, color: IV.navy, lineHeight: 1.1, whiteSpace: 'nowrap'}}>{title}</div>
     <div dir="rtl" style={{position: 'absolute', top: 1430, width: 1080, textAlign: 'center', fontFamily: KUFI, fontSize: 54, color: IV.teal}}>{kurdish}</div>
     <div style={{position: 'absolute', top: 1600, width: 1080, textAlign: 'center'}}>
       <span style={{fontFamily: INTER, fontSize: 40, color: IV.white, background: IV.teal, borderRadius: 999, padding: '12px 40px'}}>MASTERCLASS · {ep}</span>
