@@ -44,7 +44,7 @@ export const themes: Record<'fc' | 'iv', Theme> = {
     Badge: FCBadge, Sim: SimTag, Logo: FCLogo,
     cap: {top: 1440, size: 46, base: 'rgba(238,243,255,.88)', active: FC.gold, shadow: `0 2px 18px ${FC.bg}, 0 0 6px ${FC.bg}`},
     bed: 'bed_fc.wav', bedVol: 0.32, logoTop: [60, 64, 170],
-    sfx: {start: 'sfx_impact.wav', whoosh: 0.12, hit: 'sfx_impact.wav', pop: 'sfx_pop.wav', popLo: 'sfx_pop_lo.wav'},
+    sfx: {start: 'sfx_impact.wav', whoosh: 0.05, hit: 'sfx_impact.wav', pop: 'sfx_pop.wav', popLo: 'sfx_pop_lo.wav'},
   },
   iv: {
     id: 'iv', dark: false,
@@ -57,7 +57,7 @@ export const themes: Record<'fc' | 'iv', Theme> = {
     Logo: IVLogo,
     cap: {top: 1450, size: 44, base: IV.ink, active: IV.teal, box: 'rgba(255,255,255,.92)'},
     bed: 'bed_iv.wav', bedVol: 0.22, logoTop: [54, 70, 260],
-    sfx: {start: 'sfx_pop.wav', whoosh: 0.09, hit: 'sfx_pop_lo.wav', pop: 'sfx_pop.wav', popLo: 'sfx_pop_lo.wav'},
+    sfx: {start: 'sfx_pop.wav', whoosh: 0.04, hit: 'sfx_pop_lo.wav', pop: 'sfx_pop.wav', popLo: 'sfx_pop_lo.wav'},
   },
 };
 

@@ -275,7 +275,7 @@ export const IV01: React.FC = () => {
   ];
   const cues: Cue[] = [
     [0.02, 'sfx_pop.wav', 0.55],
-    ...scenes.slice(1).map(([a]) => [a - 0.2, 'sfx_whoosh.wav', 0.09] as Cue),
+    ...scenes.slice(1).map(([a]) => [a - 0.2, 'sfx_whoosh.wav', 0.04] as Cue),
     ...[0, 1, 2, 3, 4].map((j) => [L(2).start + j * 0.35, 'sfx_tick.wav', 0.5] as Cue),
     [T(4, 'Uptrend'), 'sfx_chime.wav', 0.35], [T(5, 'Downtrend'), 'sfx_pop_lo.wav', 0.5], [T(6, 'Sideways'), 'sfx_chime.wav', 0.3],
     [T(7, 'صعود'), 'sfx_pop.wav', 0.4], [T(7, 'هبوط'), 'sfx_pop_lo.wav', 0.4], [T(7, 'وحركة'), 'sfx_pop.wav', 0.4],
