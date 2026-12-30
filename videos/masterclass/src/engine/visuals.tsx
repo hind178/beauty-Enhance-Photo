@@ -161,7 +161,7 @@ export const Big: React.FC<VP<BigSpec>> = (p) => {
       <th.Sim />
       {v.ghost && <div style={{position: 'absolute', inset: 0, opacity: 0.22}}><ChartCore {...p} v={{...v.ghost, mono: true}} /></div>}
       <div style={{position: 'absolute', left: 0, right: 0, top: v.sub ? 170 : 230, textAlign: 'center', opacity: clamp01(k * 1.5), transform: `scale(${Math.max(0.001, th.id === 'iv' ? k : 0.6 + 0.4 * k)})`}}>
-        <div dir="rtl" style={{fontFamily: fontOf(v.text), fontSize: v.size ?? Math.min(260, 1500 / (v.text.length * 0.65)), color: c, lineHeight: 1.15, whiteSpace: 'nowrap', textShadow: th.dark ? `0 0 50px ${c}88` : undefined}}>{v.text}</div>
+        <div dir={isLat(v.text) ? 'ltr' : 'rtl'} style={{fontFamily: fontOf(v.text), fontSize: v.size ?? Math.min(260, 1500 / (v.text.length * 0.65)), color: c, lineHeight: 1.15, whiteSpace: 'nowrap', textShadow: th.dark ? `0 0 50px ${c}88` : undefined}}>{v.text}</div>
       </div>
       {v.sub && <BadgeAt t={t} a={at(v.subAt ?? v.at) + 0.15} th={th} text={v.sub} c={v.subc ?? v.c} pos="bc" />}
     </>

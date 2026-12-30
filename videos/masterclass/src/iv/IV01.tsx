@@ -82,7 +82,7 @@ const Today: React.FC<{t: number}> = ({t}) => {
   const k = pop(t, -0.3), ms = pop(t, T(0, 'Market') - 0.1);
   return (
     <>
-      <Head t={t} at={-0.4} l1="ئەڤرۆ" l2="ب شێوازەکێ زۆر ئاسان" />
+      <Head t={t} at={-0.4} l1="اليوم" l2="بطريقة سهلة جدًا" />
       <Card x={140} y={560} w={800} h={700} k={k}>
         <svg width={800} height={460} viewBox="0 0 800 460">
           {[0, 1, 2, 3].map((i) => <rect key={i} x={170 + i * 120} y={360 - i * 80} width={110} height={80 + i * 80} rx={14} fill={i % 2 ? IV.navy : IV.teal} opacity={ramp(t, -0.5 + i * 0.12, -0.2 + i * 0.12)} />)}
@@ -106,7 +106,7 @@ const Stairs: React.FC<{t: number}> = ({t}) => {
   const path = `M ${SX} ${SY} ` + pts.map(([x, y]) => `L ${x} ${y}`).join(' ') + ` L ${SX + N * SW} ${SY} Z`;
   return (
     <>
-      <Head t={t} at={L(1).start - 0.1} l1="خەیال بکە" l2="تو ب پلەکان بەرەڤ ژۆر دچی" />
+      <Head t={t} at={L(1).start - 0.1} l1="تخيّل" l2="أنك تصعد الدرج" />
       <svg width={1080} height={1920} style={{position: 'absolute', inset: 0}}>
         <path d={path} fill={IV.tealSoft} opacity={draw} />
         <polyline points={`${SX},${SY} ` + pts.map((p) => p.join(',')).join(' ')} fill="none" stroke={IV.teal} strokeWidth={10} strokeLinejoin="round" strokeDasharray={`${2000 * draw} 2000`} />
@@ -136,7 +136,7 @@ const Morph: React.FC<{t: number}> = ({t}) => {
   const pts = sp.map(([x, y], i) => [lerp(x, zigUp[i][0], k), lerp(y, zigUp[i][1], k)]);
   return (
     <>
-      <Head t={t} at={L(3).start - 0.1} l1="نرخ ژی" l2="ب هەمان شێوازی دجووڵیت" />
+      <Head t={t} at={L(3).start - 0.1} l1="والسعر أحيانًا" l2="يتحرك بالطريقة نفسها" />
       <Card x={90} y={540} w={900} h={790} k={ramp(t, L(3).start - 0.25, L(3).start + 0.15)} border="#E5EDF3"><Sim /></Card>
       <svg width={1080} height={1920} style={{position: 'absolute', inset: 0}}>
         <polyline points={pts.map((p) => p.join(',')).join(' ')} fill="none" stroke={k < 0.5 ? IV.teal : IV.navy} strokeWidth={10} strokeLinejoin="round" strokeLinecap="round" />
@@ -154,7 +154,7 @@ const Trend: React.FC<{t: number; up: boolean}> = ({t, up}) => {
   const segLen = zig.slice(1).reduce((a, p, i) => a + Math.hypot(p[0] - zig[i][0], p[1] - zig[i][1]), 0);
   const word = up ? 'Uptrend' : 'Downtrend';
   const bk = pop(t, T(li, word) - 0.1);
-  const tPeak = up ? T(4, 'لووتکەیێن') : T(5, 'پلە'), tTrough = up ? T(4, 'نزمگەهێن') : T(5, 'خوار');
+  const tPeak = up ? T(4, 'القمم') : T(5, 'الدرجات'), tTrough = up ? T(4, 'والقيعان') : T(5, 'الأسفل');
   const col = up ? IV.teal : IV.coral;
   return (
     <>
@@ -202,7 +202,7 @@ const Side: React.FC<{t: number}> = ({t}) => {
   const bk = pop(t, T(6, 'Sideways') - 0.1);
   return (
     <>
-      <Head t={t} at={s - 0.05} l1="د ناڤبەرا دوو ئاستاندا" l2="Sideways Market" c2={IV.amber} />
+      <Head t={t} at={s - 0.05} l1="بين مستويين" l2="Sideways Market" c2={IV.amber} />
       <Card x={90} y={540} w={900} h={790} k={1} border="#E5EDF3"><Sim /></Card>
       <div style={{position: 'absolute', left: 130, top: top - 18, width: 820 * lv, height: 18, borderRadius: 9, background: IV.navy}} />
       <div style={{position: 'absolute', left: 130, top: bot, width: 820 * lv, height: 18, borderRadius: 9, background: IV.teal}} />
@@ -216,10 +216,10 @@ const Side: React.FC<{t: number}> = ({t}) => {
 };
 
 const Three: React.FC<{t: number}> = ({t}) => {
-  const items: [string, string, string, number][] = [['↗', 'Uptrend', IV.teal, T(7, 'بلندبوون')], ['↘', 'Downtrend', IV.coral, T(7, 'نزمبوون')], ['↔', 'Sideways', IV.amber, T(7, 'جووڵە')]];
+  const items: [string, string, string, number][] = [['↗', 'Uptrend', IV.teal, T(7, 'صعود')], ['↘', 'Downtrend', IV.coral, T(7, 'هبوط')], ['↔', 'Sideways', IV.amber, T(7, 'وحركة')]];
   return (
     <>
-      <Head t={t} at={L(7).start - 0.1} l2="بلندبوون، نزمبوون و جووڵە" c2={IV.navy} />
+      <Head t={t} at={L(7).start - 0.1} l2="صعود، هبوط، وحركة" c2={IV.navy} />
       {items.map(([ic, name, col, at], i) => (
         <Card key={i} x={150} y={520 + i * 260} w={780} h={220} k={pop(t, at - 0.1)} border={col}>
           <div style={{position: 'absolute', left: 40, top: 30, width: 160, height: 160, borderRadius: 80, background: col, color: IV.white, fontFamily: INTER, fontSize: 100, display: 'grid', placeItems: 'center'}}>{ic}</div>
@@ -235,7 +235,7 @@ const Summary: React.FC<{t: number}> = ({t}) => {
   const k = pop(t, T(8, 'Market') - 0.15);
   return (
     <>
-      <Head t={t} at={s - 0.1} l1="ئەڤە بنەمایێ" l2="Market Structure" c2={IV.teal} />
+      <Head t={t} at={s - 0.1} l1="هذا هو أساس" l2="Market Structure" c2={IV.teal} />
       <Card x={140} y={600} w={800} h={560} k={k} border={IV.teal}>
         <div style={{display: 'flex', justifyContent: 'center', gap: 40, marginTop: 90}}>
           {[['↗', IV.teal], ['↘', IV.coral], ['↔', IV.amber]].map(([ic, c], i) => (
@@ -271,14 +271,14 @@ export const IV01: React.FC = () => {
     [b(6), b(7), <Side t={t} />],
     [b(7), b(8), <Three t={t} />],
     [b(8), outroAt, <Summary t={t} />],
-    [outroAt, E.duration + 1, <Outro t={t} t0={outroAt} />],
+    [outroAt, E.duration + 30, <Outro t={t} t0={outroAt} />],
   ];
   const cues: Cue[] = [
     [0.02, 'sfx_pop.wav', 0.55],
     ...scenes.slice(1).map(([a]) => [a - 0.2, 'sfx_whoosh.wav', 0.25] as Cue),
     ...[0, 1, 2, 3, 4].map((j) => [L(2).start + j * 0.35, 'sfx_tick.wav', 0.5] as Cue),
     [T(4, 'Uptrend'), 'sfx_chime.wav', 0.35], [T(5, 'Downtrend'), 'sfx_pop_lo.wav', 0.5], [T(6, 'Sideways'), 'sfx_chime.wav', 0.3],
-    [T(7, 'بلندبوون'), 'sfx_pop.wav', 0.4], [T(7, 'نزمبوون'), 'sfx_pop_lo.wav', 0.4], [T(7, 'جووڵە'), 'sfx_pop.wav', 0.4],
+    [T(7, 'صعود'), 'sfx_pop.wav', 0.4], [T(7, 'هبوط'), 'sfx_pop_lo.wav', 0.4], [T(7, 'وحركة'), 'sfx_pop.wav', 0.4],
     [T(8, 'Market'), 'sfx_chime.wav', 0.45], [outroAt, 'sfx_pop.wav', 0.5],
   ];
   return (

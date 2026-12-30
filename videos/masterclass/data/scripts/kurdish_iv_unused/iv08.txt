@@ -1,0 +1,11 @@
+# BOS & CHoCH
+# Visuals: Two simplified market-structure animations with large labels.
+[energetic] ئەڤرۆ دێ دوو پەیڤێن نوو فێر بین. BOS و CHoCH!
+[explaining] خەیال بکە نرخ د شارتیدا بەردەوام لووتکەیێن بلندتر چێدکەت.
+[confident] دەمێ نرخ لووتکەیا گرنگ یا بەری دشکێنیت، د شێوازێ SMC ـێدا دبێژن BOS.
+[curious] لێ ئەگەر هەمان نرخ نزمگەها گرنگ یا بەری بشکێنیت، چی دبیت؟
+[short pause]
+[explaining] ئەڤە دکاریت CHoCH بیت.
+[emphasized] BOS زۆرجاران شکاندنە د ئاڕاستەیا Trend ـێ دا.
+[thoughtful] CHoCH دکاریت ئاگەهدارییەک بیت ژ ئەگەرا گوهۆڕینا ئاڕاستەیێ.
+[serious] لێ CHoCH ب تنێ نیشان نادەت کو Trend ب تەمامی گوهۆڕیە.

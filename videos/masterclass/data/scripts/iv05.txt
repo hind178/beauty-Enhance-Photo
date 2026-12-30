@@ -1,10 +1,8 @@
 # Pullback & Retest
-# Visuals: An animated person climbing a hill, followed by a price-chart demonstration.
-[storytelling] تو دچی سەر چیایەکێ.
-[explaining] هندەک جاران بەرەڤ ژۆر دچی، هندەک جاران ژی بۆ ماوەیەکا کورت دزڤری خوارێ.
-[warmly] نرخ ژی هەمیشە ب خەتەکێ ڕاست ناچیت.
-[confident] دەمێ نرخ د ئاڕاستەیەکا مەزندا دجووڵیت و بۆ ماوەیەکا کورت ب ئاڕاستەیا بەرامبەر دچیت، دبێژن Pullback.
-[explaining] Retest ژی دەمێ ڕووددەت کو نرخ پشتی شکاندنا ناوچەیەکێ، دیسان دزڤریت بۆ وێ ناوچەیێ.
-[short pause]
-[emphasized] لێ نە هەر Pullback ـەک Retest ـە.
-[thoughtful] و نە هەر دیسان زڤرینەکا نرخ مانایا بەردەوامیا Trend ـێ یە.
+[storytelling] أنت تصعد جبلًا.
+[explaining] أحيانًا تصعد إلى الأعلى، وأحيانًا تنزل قليلًا لفترة قصيرة.
+[warmly] والسعر أيضًا لا يتحرك دائمًا في خط مستقيم.
+[confident] عندما يتحرك السعر في اتجاه كبير، ثم يتحرك لفترة قصيرة في الاتجاه المعاكس، يُسمّى ذلك Pullback.
+[explaining] أما الـ Retest فيحدث عندما يعود السعر إلى منطقة ما بعد أن كسرها.
+[emphasized] لكن ليس كل Pullback هو Retest.
+[thoughtful] وليست كل عودة للسعر تعني استمرار الـ Trend.

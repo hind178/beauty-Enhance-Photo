@@ -1,12 +1,10 @@
 # Fair Value Gap
-# Visuals: Three numbered candles, FVG highlighting and both possible outcomes.
-[curious] ئەرێ تو دزانی سێ شەمە د شارتیدا دکارن Fair Value Gap نیشان بدەن؟
-[energetic] با ب ئێک نموونەیێ فێر بین!
-[explaining] شەمەیا ئێکێ لێرەیە.
-[explaining] شەمەیا دووێ جووڵەیەکا بەهێز نیشان ددەت.
-[thoughtful] ئەگەر نزمتریـن نرخێ شەمەیا سێیێ ژ بلندترین نرخێ شەمەیا ئێکێ بلندتر بیت، ناوچەیەک د ناڤبەرا وان دەمینیت.
-[emphasized] ئەو ناوچە FVG ـە.
-[short pause]
-[explaining] هندەک جاران نرخ دیسان دزڤریت بۆ وێ ناوچەیێ.
-[serious] هندەک جاران ژی ناڤزڤریت.
-[confident] ئەڤە تەنێ شێوازەکە بۆ خواندنا شارتی.
+[curious] هل تعلم أن ثلاث شموع في الشارت يمكن أن تُظهر Fair Value Gap؟
+[energetic] لنتعلّم ذلك بمثال واحد!
+[explaining] الشمعة الأولى هنا.
+[explaining] الشمعة الثانية تُظهر حركة قوية.
+[thoughtful] إذا كان أدنى سعر للشمعة الثالثة أعلى من أعلى سعر للشمعة الأولى، تبقى منطقة بينهما.
+[emphasized] هذه المنطقة هي الـ FVG.
+[explaining] أحيانًا يعود السعر إلى هذه المنطقة.
+[serious] وأحيانًا لا يعود.
+[confident] هذه مجرد طريقة لقراءة الشارت.

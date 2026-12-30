@@ -39,7 +39,7 @@ export const themes: Record<'fc' | 'iv', Theme> = {
     id: 'fc', dark: true,
     c: {a: FC.gold, b: FC.cyan, w: FC.pink, up: FC.green, dn: FC.red, m: FC.mute, m2: FC.mute2, x: FC.goldSoft, txt: FC.white, dim: FC.mute, bg: FC.bg, card: 'rgba(12,26,60,.85)', line: FC.white},
     Bg: Stage,
-    Head: ({t, at, l1, l2, col2}) => <Headline t={t} at={at} l1={l1} l2={l2} latin={/^[A-Z0-9·\s↗↘↔:%$-]+$/.test(l2)} col2={col2 ?? FC.gold} />,
+    Head: ({t, at, l1, l2, col2}) => <Headline t={t} at={at} l1={l1} l2={l2} latin={/^[A-Za-z0-9·\s↗↘↔:%$&-]+$/.test(l2)} col2={col2 ?? FC.gold} />,
     Frame: ({t, t0, enter, children}) => <Panel t={t} t0={t0} enter={enter}>{children}</Panel>,
     Badge: FCBadge, Sim: SimTag, Logo: FCLogo,
     cap: {top: 1440, size: 46, base: 'rgba(238,243,255,.88)', active: FC.gold, shadow: `0 2px 18px ${FC.bg}, 0 0 6px ${FC.bg}`},

@@ -44,7 +44,7 @@ export const Candles: React.FC<P> = ({cs, reveal, w, h, lo, hi, up, down, t, lab
         const yy = L.pos === 'top' ? y(c.h) - 30 : y(c.l) + 30;
         return (
           <g key={i} opacity={k} transform={`translate(${x(L.idx)} ${yy}) scale(${0.6 + 0.4 * k})`}>
-            <rect x={-labelSize * 1.05} y={-labelSize * 0.72} width={labelSize * 2.1} height={labelSize * 1.44} rx={labelSize * 0.4} fill={L.color} />
+            <rect x={-Math.max(1.05, L.text.length * 0.36 + 0.3) * labelSize} y={-labelSize * 0.72} width={Math.max(2.1, L.text.length * 0.72 + 0.6) * labelSize} height={labelSize * 1.44} rx={labelSize * 0.4} fill={L.color} />
             <text x={0} y={labelSize * 0.36} textAnchor="middle" fontFamily={font} fontSize={labelSize} fontWeight={800} fill="#061026">{L.text}</text>
           </g>
         );

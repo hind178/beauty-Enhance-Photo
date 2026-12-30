@@ -229,7 +229,7 @@ export const FC01: React.FC = () => {
     [b(5), b(6), <Sideways t={t} />],
     [b(6), b(7), <Three t={t} />],
     [b(7), outroAt, <NoForever t={t} />],
-    [outroAt, E.duration + 1, <Outro t={t} t0={outroAt} />],
+    [outroAt, E.duration + 30, <Outro t={t} t0={outroAt} />],
   ];
   const cues: Cue[] = [
     [0.02, 'sfx_impact.wav', 0.6],

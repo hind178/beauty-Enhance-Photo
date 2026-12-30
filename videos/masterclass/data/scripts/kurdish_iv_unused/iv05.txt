@@ -1,0 +1,10 @@
+# Pullback & Retest
+# Visuals: An animated person climbing a hill, followed by a price-chart demonstration.
+[storytelling] تو دچی سەر چیایەکێ.
+[explaining] هندەک جاران بەرەڤ ژۆر دچی، هندەک جاران ژی بۆ ماوەیەکا کورت دزڤری خوارێ.
+[warmly] نرخ ژی هەمیشە ب خەتەکێ ڕاست ناچیت.
+[confident] دەمێ نرخ د ئاڕاستەیەکا مەزندا دجووڵیت و بۆ ماوەیەکا کورت ب ئاڕاستەیا بەرامبەر دچیت، دبێژن Pullback.
+[explaining] Retest ژی دەمێ ڕووددەت کو نرخ پشتی شکاندنا ناوچەیەکێ، دیسان دزڤریت بۆ وێ ناوچەیێ.
+[short pause]
+[emphasized] لێ نە هەر Pullback ـەک Retest ـە.
+[thoughtful] و نە هەر دیسان زڤرینەکا نرخ مانایا بەردەوامیا Trend ـێ یە.

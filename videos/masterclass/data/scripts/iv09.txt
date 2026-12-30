@@ -1,11 +1,9 @@
 # Timeframes
-# Visuals: Twelve five-minute candles merge into one hourly candle using correct OHLC data.
-[curious] ئەرێ تو دزانی هەر شەمەیەک د شارتیدا چ ماوەیەکێ نیشان ددەت؟
-[explaining] ئەگەر شارت ل M5 بیت، هەر شەمەیەک پێنج خولەکان نیشان ددەت.
-[explaining] ل M15 هەر شەمەیەک پازدە خولەکان نیشان ددەت.
-[confident] ل H1 هەر شەمەیەک سەعاتەکێ نیشان ددەت.
-[explaining] ل H4 شەمەک چار سەعاتان نیشان ددەت.
-[short pause]
-[emphasized] جووڵەیا نرخیدا نەگوهۆڕیە، لێ شێوازێ کۆمکرنا زانیاریان گوهۆڕیە.
-[thoughtful] Timeframe ـێن بچووک وردەکارییێن زێدەتر نیشان ددەن.
-[confident] Timeframe ـێن بلند دیتنەکا فراوانتر ژ جووڵەیا نرخیدا نیشان ددەن.
+[curious] هل تعلم أن كل شمعة في الشارت تمثّل فترة زمنية معيّنة؟
+[explaining] إذا كان الشارت على M5، فكل شمعة تمثّل خمس دقائق.
+[explaining] على M15، كل شمعة تمثّل خمس عشرة دقيقة.
+[confident] على H1، كل شمعة تمثّل ساعة واحدة.
+[explaining] وعلى H4، الشمعة تمثّل أربع ساعات.
+[emphasized] حركة السعر لم تتغيّر، لكن طريقة تجميع المعلومات هي التي تغيّرت.
+[thoughtful] الـ Timeframes الصغيرة تُظهر تفاصيل أكثر.
+[confident] والـ Timeframes الكبيرة تعطي رؤية أوسع لحركة السعر.

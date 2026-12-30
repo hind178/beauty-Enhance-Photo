@@ -29,7 +29,7 @@ export const Captions: React.FC<{ep: Ep; t: number; top: number; font: string; s
           const txt = g.map((w) => w.text).join(' ');
           return (
             <span key={j} style={{color: on ? active : base}}>
-              {isLatin(txt) ? <bdi dir="ltr" style={{fontFamily: 'InterX, sans-serif', fontSize: size * 0.9}}>{txt}</bdi> : txt}
+              {isLatin(txt) ? <><bdi dir="ltr" style={{fontFamily: 'InterX, sans-serif', fontSize: size * 0.9}}>{txt.replace(/[،.!؟?,:]+$/, '')}</bdi>{(txt.match(/[،.!؟?,:]+$/) || [''])[0]}</> : txt}
               {j < gs.length - 1 && !gs[j + 1][0].text.startsWith('ـ') ? ' ' : ''}
             </span>
           );
