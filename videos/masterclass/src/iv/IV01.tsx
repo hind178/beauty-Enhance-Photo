@@ -11,10 +11,10 @@ const E = ep as Ep;
 const L = (i: number) => E.lines[i];
 const T = (i: number, w: string, n = 0) => wt(E, i, w, n);
 const win = (t: number, a: number, b: number, x = 0.2) => Math.min(clamp01((t - a + x / 2) / x), 1 - clamp01((t - b + x / 2) / x));
-const pop = (t: number, at: number) => { const k = clamp01((t - at) / 0.45); if (k <= 0) return 0; const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(k - 1, 3) + c1 * Math.pow(k - 1, 2); };
+export const pop = (t: number, at: number) => { const k = clamp01((t - at) / 0.45); if (k <= 0) return 0; const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(k - 1, 3) + c1 * Math.pow(k - 1, 2); };
 
 /* ---------- kit ---------- */
-const Bg: React.FC<{t: number}> = ({t}) => (
+export const Bg: React.FC<{t: number}> = ({t}) => (
   <AbsoluteFill style={{background: IV.bg, overflow: 'hidden'}}>
     <AbsoluteFill style={{backgroundImage: `radial-gradient(${IV.teal}22 2px, transparent 2px)`, backgroundSize: '44px 44px', backgroundPosition: `${(t * 6) % 44}px 0`}} />
     {[[-120, 300, 420, IV.teal], [780, 1500, 380, IV.navy], [820, 180, 220, IV.amber]].map(([x, y, r, c], i) => (
@@ -22,7 +22,7 @@ const Bg: React.FC<{t: number}> = ({t}) => (
     ))}
   </AbsoluteFill>
 );
-const Head: React.FC<{t: number; at: number; l1?: string; l2: string; c2?: string}> = ({t, at, l1, l2, c2 = IV.teal}) => {
+export const Head: React.FC<{t: number; at: number; l1?: string; l2: string; c2?: string}> = ({t, at, l1, l2, c2 = IV.teal}) => {
   const lat = (s: string) => /^[A-Za-z0-9\s·]+$/.test(s);
   const a = ramp(t, at - 0.3, at + 0.05), b = ramp(t, at - 0.25, at + 0.12);
   const st = (s: string, size: number, color: string, k: number): React.CSSProperties => ({fontFamily: lat(s) ? INTER : KUFI, fontSize: lat(s) ? Math.min(size * 0.92, 1500 / (s.length * 0.62)) : Math.min(size, 1650 / s.length), color, opacity: k, transform: `translateY(${(1 - k) * 24}px)`, lineHeight: 1.45, whiteSpace: 'nowrap'});
@@ -33,17 +33,17 @@ const Head: React.FC<{t: number; at: number; l1?: string; l2: string; c2?: strin
     </div>
   );
 };
-const Card: React.FC<{x: number; y: number; w: number; h: number; k: number; children?: React.ReactNode; border?: string}> = ({x, y, w, h, k, children, border = IV.tealSoft}) => (
+export const Card: React.FC<{x: number; y: number; w: number; h: number; k: number; children?: React.ReactNode; border?: string}> = ({x, y, w, h, k, children, border = IV.tealSoft}) => (
   <div style={{position: 'absolute', left: x, top: y, width: w, height: h, borderRadius: 36, background: IV.white, border: `3px solid ${border}`, boxShadow: '0 24px 60px rgba(0,34,72,.12)',
     opacity: clamp01(k * 1.5), transform: `scale(${Math.max(0.001, k)})`, overflow: 'hidden'}}>{children}</div>
 );
-const Pill: React.FC<{text: string; color: string; size?: number}> = ({text, color, size = 46}) => (
+export const Pill: React.FC<{text: string; color: string; size?: number}> = ({text, color, size = 46}) => (
   <span style={{display: 'inline-block', fontFamily: INTER, fontSize: size, color: IV.white, background: color, borderRadius: 999, padding: '10px 34px', boxShadow: `0 12px 30px ${color}55`}}>{text}</span>
 );
-const Sim: React.FC = () => <div style={{position: 'absolute', right: 30, top: 24, fontFamily: INTER, fontSize: 22, letterSpacing: 3, color: IV.mute, background: '#EEF3F7', borderRadius: 14, padding: '4px 14px'}}>SIMULATION</div>;
-const Logo: React.FC<{w: number}> = ({w}) => <Img src={staticFile('brand/invesstep.png')} style={{width: w, display: 'block'}} />;
+export const Sim: React.FC = () => <div style={{position: 'absolute', right: 30, top: 24, fontFamily: INTER, fontSize: 22, letterSpacing: 3, color: IV.mute, background: '#EEF3F7', borderRadius: 14, padding: '4px 14px'}}>SIMULATION</div>;
+export const Logo: React.FC<{w: number}> = ({w}) => <Img src={staticFile('brand/invesstep.png')} style={{width: w, display: 'block'}} />;
 
-const Walker: React.FC<{x: number; y: number; s?: number; phase: number}> = ({x, y, s = 1, phase}) => {
+export const Walker: React.FC<{x: number; y: number; s?: number; phase: number}> = ({x, y, s = 1, phase}) => {
   const sw = Math.sin(phase * Math.PI * 2) * 22;
   return (
     <svg width={90 * s} height={170 * s} viewBox="0 0 90 170" style={{position: 'absolute', left: x - 45 * s, top: y - 170 * s, overflow: 'visible'}}>

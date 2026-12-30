@@ -1,0 +1,10 @@
+# Market Structure
+[energetic] اليوم سنتعلّم Market Structure بطريقة سهلة جدًا!
+[curious] تخيّل أنك تصعد الدرج إلى الأعلى.
+[explaining] كل درجة أعلى من الدرجة التي قبلها.
+[brightly] والسعر أحيانًا يتحرك بالطريقة نفسها!
+[confident] القمم الأعلى والقيعان الأعلى هي علامات الـ Uptrend.
+[explaining] وإذا كانت الدرجات تنزل إلى الأسفل، فهذا Downtrend.
+[thoughtful] وإذا كان السعر يتحرك فقط بين مستويين، فهذا Sideways Market.
+[emphasized] صعود، هبوط، وحركة بين مستويين.
+[confident] هذا هو أساس الـ Market Structure.

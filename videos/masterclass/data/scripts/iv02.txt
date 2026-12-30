@@ -1,0 +1,10 @@
+# Support & Resistance
+# Visuals: A bouncing ball transforms into an educational candlestick chart.
+[curious] خەیال بکە نرخ وەک توپەکێ د ناڤ ژوورەکێدایە.
+[playfully] توپ دگەهیتە عەردی و بەرەڤ ژۆر دزڤریت.
+[explaining] د شارتیدا، ناوچەیەک کو نرخ تێدا ژ خوارڤە دزڤریت بەرەڤ ژۆر، دکاریت Support بیت.
+[brightly] دەمێ توپ دگەهیتە سەربانێ ژووری و دێتە خوارێ، ئەڤە وەک نموونەیەکێ بۆ Resistance ـێ یە.
+[short pause]
+[thoughtful] لێ نرخێ بازارێ ژ توپێ جودایە.
+[serious] عەرد و سەربانێ شارتێ هەمیشە بەهێز نینن.
+[emphasized] نرخ دکاریت Support و Resistance ـێ بشکێنیت.

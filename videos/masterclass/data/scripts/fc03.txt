@@ -1,0 +1,11 @@
+# Breakout & Fakeout
+# Visuals: Cinematic split-screen comparison of a failed and sustained breakout.
+[curious] هەر شکاندنەکا Resistance، Breakout ـەکا دروستە؟
+[short pause]
+[explaining] د ئەڤ نموونەیا فێرکاریێدا، نرخ ژ ناوچەیا Resistance دەرباز دبیت.
+[serious] لێ پشتی ماوەیەکێ، دیسان دزڤریتە بن وێ ناوچەیێ.
+[emphasized] ئەڤ شێوازە ب Fakeout دهێتە ناسین.
+[confident] د نموونەیا دووێدا، شەمە ل سەر Resistance دگرت و نرخ بەردەوام بەرەڤ ژۆر دچیت.
+[explaining] ئەڤە نموونەیەکا Breakout ـێ یە.
+[thoughtful] جوداهی د شوینا گرتنا شەمێ و چەوانیا جووڵەیا نرخیدایە.
+[serious] لێ هیچ Breakout ـەک ئەنجامێ داهاتی گەرەنتی ناکەت.

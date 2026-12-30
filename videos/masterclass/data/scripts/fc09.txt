@@ -1,0 +1,9 @@
+# Multi-Timeframe Analysis
+# Visuals: Synchronized H4, H1 and M15 charts derived from the same simulated price data.
+[curious] بۆچی هەمان شارت ل Timeframe ـەکا بلند بەرەڤ ژۆرە، ل Timeframe ـەکا بچووک بەرەڤ خوارە؟
+[explaining] ژبەر کو هەر Timeframe ـەک ماوەیەکا جودا نیشان ددەت.
+[confident] شەمەکا H4 چار سەعاتان نیشان ددەت.
+[explaining] شەمەکا H1 سەعاتەکێ نیشان ددەت. شەمەکا M15 پازدە خولەکان نیشان ددەت.
+[thoughtful] دکاریت جووڵەیەکا بەرەڤ خوارێ د M15 ـێدا، تەنێ Pullback بیت د Trend ـەکا مەزن‌تر دا.
+[emphasized] Multi-Timeframe Analysis هاریکارە بۆ دیتنا بازارێ ب چەند دیدەکێن جودا.
+[serious] لێ هەڤڕایی چەند Timeframe ـان ژی ئەنجامەکا دیارکری گەرەنتی ناکەت.
