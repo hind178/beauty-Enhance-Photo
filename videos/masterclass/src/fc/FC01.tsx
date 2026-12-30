@@ -233,7 +233,7 @@ export const FC01: React.FC = () => {
   ];
   const cues: Cue[] = [
     [0.02, 'sfx_impact.wav', 0.6],
-    ...scenes.slice(1).map(([a]) => [a - 0.25, 'sfx_whoosh.wav', 0.35] as Cue),
+    ...scenes.slice(1).map(([a]) => [a - 0.25, 'sfx_whoosh.wav', 0.12] as Cue),
     [T(0, 'ژۆر'), 'sfx_pop.wav', 0.4], [T(0, 'خوار'), 'sfx_pop_lo.wav', 0.4],
     [T(1, 'کەسک'), 'sfx_pop.wav', 0.4], [T(1, 'سۆر'), 'sfx_pop_lo.wav', 0.4], [T(1, 'نکاریت'), 'sfx_impact.wav', 0.35],
     [T(3, 'Uptrend'), 'sfx_chime.wav', 0.35], [T(4, 'Downtrend'), 'sfx_impact.wav', 0.4], [T(5, 'Sideways'), 'sfx_chime.wav', 0.3],
