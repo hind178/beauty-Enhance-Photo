@@ -1,0 +1,10 @@
+# Support & Resistance
+# Visuals: Highlight support and resistance reactions followed by a breakdown or breakout.
+[curious] بۆچی نرخ هندەک جاران دگەهیتە هەمان ناوچەیێ، و پاشڤە دزڤریت؟
+[explaining] د شارتیدا هندەک ناوچە هەن، نرخ ل وان ناوچان بەری نوکە گوهۆڕین د ئاڕاستەیا خۆدا کریە.
+[confident] ناوچەیا کو تێدا نرخ ژ خوارڤە بەرەڤ ژۆر هەلدکشیت، دکاریت Support بیت.
+[explaining] ناوچەیا کو نرخ تێدا ژ ژۆرڤە بەرەڤ خوار دچیت، دکاریت Resistance بیت.
+[short pause]
+[serious] لێ ئەڤ ناوچە هەمیشە نرخێ ڕاناگرن.
+[emphasized] نرخ دکاریت وان بشکێنیت و بەردەوام بیت.
+[thoughtful] Support و Resistance ناوچەن، نە دیوارێن کو نرخ نەشێت ژێ دەرباز بیت.

@@ -1,0 +1,10 @@
+# Pullback & Retest
+# Visuals: Breakout, pullback, successful retest and failed retest.
+[curious] نرخ بەرەڤ ژۆر دچیت، پاشی دەست ب هاتنە خوارێ دکەت. ئەرێ Trend گوهۆڕی؟
+[short pause]
+[confident] نە هەردەم.
+[explaining] Pullback جووڵەیەکا کورتە کو بەرامبەر ئاڕاستەیا سەرەکی یا نرخیدا ڕووددەت.
+[explaining] Retest دەمێ ڕووددەت کو نرخ پشتی شکاندنا ناوچەیەکێ، دیسان دزڤریت بۆ هەمان ناوچەیێ.
+[thoughtful] بۆ نموونە، نرخ Resistance دشکێنیت و دیسان دزڤریت بۆ وێ ناوچەیێ.
+[confident] ئەگەر نرخ ژ وێ ناوچەیێ بەرەڤ ژۆر بچیت، ئەو ناوچە دکاریت وەک Support کار بکەت.
+[serious] لێ هەر Retest ـەک سەرکەفتی نابیت.

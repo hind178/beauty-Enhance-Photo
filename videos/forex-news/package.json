@@ -1,0 +1,1 @@
+{"name":"forex-news","private":true,"type":"module","scripts":{"render":"remotion render src/index.ts ForexNews out/forex-news.mp4"},"dependencies":{"@fontsource/inter":"^6.0.1","@fontsource/noto-kufi-arabic":"^6.0.0","@fontsource/noto-sans-arabic":"^6.0.0","@remotion/cli":"^4.0.552","react":"^18.3.1","react-dom":"^18.3.1","remotion":"^4.0.552"}}

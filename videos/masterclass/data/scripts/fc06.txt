@@ -1,0 +1,10 @@
+# Supply & Demand
+# Visuals: Highlight supply and demand areas with alternative price reactions.
+[curious] بۆچی نرخ هندەک جاران ژ ناوچەیەکێ ب خێرایی دویر دکەڤیت؟
+[explaining] د Technical Analysis ـێدا، بازرگان هندەک ناوچەیێن سەر شارتی وەک Supply و Demand دیار دکەن.
+[confident] Demand Zone ناوچەیەکا نرخە کو نرخ بەری نوکە ژێ بەرەڤ ژۆر جووڵیە.
+[explaining] Supply Zone ناوچەیەکە کو نرخ ژێ بەرەڤ خوار جووڵیە.
+[thoughtful] با سەرەدانا ئەڤ نموونەیێ بکەین.
+[explaining] پشتی جووڵەیەکا بەهێز بەرەڤ ژۆر، ئەو ناوچەیا نرخ ژێ دەست پێ کری دکاریت وەک Demand بهێتە دیارکرن.
+[serious] لێ ئەڤ ناوچە تەنێ شێوازەکن بۆ ڤەکۆلینا شارتی.
+[emphasized] ئەو نیشان نادەن کو Order ـێن کڕین و فرۆشتنێ هێشتا ل وێرێ هەین.

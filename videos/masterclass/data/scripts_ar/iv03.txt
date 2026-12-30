@@ -1,0 +1,9 @@
+# Breakout vs Fakeout
+[curious] إذا تجاوز السعر خطًا ما، فماذا يعني ذلك؟
+[energetic] لنشاهد مثالين!
+[explaining] في المثال الأول، يكسر السعر الـ Resistance ويستمر في الصعود.
+[confident] هذا Breakout.
+[explaining] في المثال الثاني، يتجاوز السعر الخط لفترة قصيرة فقط، ثم يعود مرة أخرى تحت الـ Resistance.
+[emphasized] هذا Fakeout.
+[thoughtful] الحركتان قد تبدوان متشابهتين في البداية.
+[serious] لذلك، كسر الخط وحده ليس دليلًا كاملًا على اتجاه السعر.

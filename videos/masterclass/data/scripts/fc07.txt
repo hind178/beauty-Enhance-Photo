@@ -1,0 +1,10 @@
+# Fair Value Gap
+# Visuals: Precisely animate the three-candle FVG pattern and both filled and unfilled scenarios.
+[curious] Fair Value Gap چییە؟ و چەوا د شارتیدا دهێتە دیتن؟
+[explaining] FVG شێوازەکە د شیکرنا شارتیدا کو ب سێ شەمەیان دهێتە دیارکرن.
+[confident] د نموونەیەکا بەرەڤ ژۆردا، ئەگەر نزمتریـن نرخێ شەمەیا سێیێ ژ بلندترین نرخێ شەمەیا ئێکێ بلندتر بیت، ناوچەیەک د ناڤبەرا وان هەردوواندا دەمینیت.
+[emphasized] ئەو ناوچە Fair Value Gap ـە.
+[thoughtful] هندەک بازرگان چاوەڕێ دکەن نرخ دیسان بگەهیتە وێ ناوچەیێ.
+[short pause]
+[serious] لێ نرخ نەچار نینە بۆ وێ ناوچەیێ بزڤریت.
+[confident] FVG ب تنێ نیشانەیا کڕینێ یان فرۆشتنێ نینە.

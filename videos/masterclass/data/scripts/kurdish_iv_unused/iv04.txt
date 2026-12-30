@@ -1,0 +1,9 @@
+# Liquidity
+# Visuals: Animated marketplace with buyers, sellers and a bid/ask comparison.
+[curious] خەیال بکە تو د بازاری دا شتەکێ دفرۆشی.
+[explaining] ئەگەر گەلەک کڕیار هەبن، فرۆشتن دکاریت ئاسانتر بیت.
+[thoughtful] لێ ئەگەر کڕیار کێم بن، دکاریت مرۆڤ نرخێ خۆ بگوهۆڕیت دا کو وێ شتێ بفرۆشیت.
+[confident] Liquidity د بازارێن دارایی دا ب هەمان بیرۆکەیێ نێزیکە.
+[explaining] بازارەکێ ب Liquidity ـەکا بلند، زۆرجاران هەلیێ کڕین و فرۆشتنێ ب گوهۆڕینەکا کێمتر یا نرخیدا هەیە.
+[serious] دەمێ Liquidity کێم بیت، Spread و جوداهیا نرخێ جێبەجێکرنێ دکارن مەزنتر بن.
+[emphasized] بۆ هندێ Liquidity بەشەکا گرنگە ژ تێگەهشتنا بازاریدا.

@@ -1,0 +1,9 @@
+# Supply & Demand
+# Visuals: Animated products, changing demand and supply, followed by chart zones.
+[curious] بۆچی نرخێ شتەکی هندەک جاران بلند دبیت و هندەک جاران نزم دبیت؟
+[explaining] ئەگەر داخوازییا کڕیاران زێدە بیت و Supply نەگوهۆڕیت، نرخ دکاریت بلند ببیت.
+[explaining] ئەگەر شتێن بۆ فرۆشتنێ زێدە بن و داخوازی هەمان بیت، نرخ دکاریت نزم ببیت.
+[emphasized] ئەڤە بیرۆکەیا Supply و Demand ـێ یە.
+[brightly] نوکە با هەمان بیرۆکەیێ ل سەر شارتی ببینین.
+[explaining] هندەک ناوچەیێن کو نرخ بەری نوکە ژ وان ب خێرایی جووڵیە، وەک Supply Zone یان Demand Zone دهێنە دیارکرن.
+[serious] لێ هیچ ناوچەیەک جووڵەیا داهاتیا نرخیدا گەرەنتی ناکەت.

@@ -1,0 +1,10 @@
+# Liquidity
+# Visuals: Animated equal highs, equal lows and hypothetical liquidity zones.
+[curious] Liquidity د بازارێ Forex ـێدا ب چ مانایە؟
+[explaining] ب شێوازەکێ سادە، Liquidity ئەوەیە کو مرۆڤ چەند ب ئاسانی دکاریت بکڕیت یان بفرۆشیت، بێ کو نرخ گوهۆڕینەکا مەزن بکەت.
+[confident] د شارتیدا، لووتکەیێن هەڤسان و نزمگەهێن هەڤسان دکارن ناوچەیێن گرنگ بن.
+[thoughtful] ژبەر کو ئەگەر هەیە Order و Stop Order ل دەوروبەرێ وان هەبن.
+[explaining] دەمێ نرخ دگەهیتە وان ناوچان، جووڵەیا نرخ دکاریت زێدەتر بیت.
+[short pause]
+[serious] لێ شارت ب تنێ نیشان نادەت چەند Order ل وان ناوچان هەین.
+[emphasized] ئەڤە تەنێ ئەگەرە، نە زانیارییەکا پشتڕاستکری.

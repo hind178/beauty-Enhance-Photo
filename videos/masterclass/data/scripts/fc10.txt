@@ -1,0 +1,11 @@
+# Risk Management
+# Visuals: Simulated $10 risk, $20 target, position risk and stop-loss slippage.
+[curious] ئەرێ پیڤانا سەرکەفتنا بازرگانی تەنێ ب قازانجێ یە؟
+[serious] Risk Management بەشەکا گرنگە ژ Trading ـێ.
+[explaining] با نموونەیەکا خەیالی ببینین.
+[confident] ئەگەر مەترسیا مامەلەیەکێ دە دۆلار بیت، و قازانجا هاتییە پلانکرن بیست دۆلار بیت، Risk to Reward Ratio دبیتە ئێک بەرامبەر دوو.
+[short pause]
+[emphasized] لێ ئەڤە مانایا قازانجێ گەرەنتی ناکەت.
+[explaining] Stop Loss هاریکارە بۆ سنووردارکرنا زیانێ.
+[serious] لێ دەمێ نرخ ب خێرایی دجووڵیت، مامەلە دکاریت ب نرخەکێ جوداتر ژ نرخێ دیارکری بهێتە گرتن.
+[serious] هەروەسا Leverage دکاریت قازانج و زیانێ هەردووان مەزنتر بکەت.
